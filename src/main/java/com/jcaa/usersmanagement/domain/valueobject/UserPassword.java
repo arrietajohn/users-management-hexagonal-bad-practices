@@ -20,8 +20,8 @@ public final class UserPassword {
    * crea o cambia su contraseña.
    */
   public static UserPassword fromPlainText(final String plainText) {
-    // VIOLACIÓN Regla 4: se usa == null en lugar de Objects.isNull() o Objects.requireNonNull()
-    if (plainText == null) {
+    // solucion a la violacion 13 de la regla 4
+    if (Objects.isNull(plainText)) {
       throw new NullPointerException("Password cannot be null");
     }
     final String normalizedValue = plainText.trim();

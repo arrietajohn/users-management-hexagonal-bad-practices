@@ -11,9 +11,8 @@ import java.sql.SQLException;
 // Debería anotarse con @UtilityClass para evitar instanciación accidental.
 public class DatabaseConnectionFactory {
 
-  public Connection createConnection(final DatabaseConfig config) {
-    // VIOLACIÓN Regla 4: método que no usa estado de instancia (solo usa el parámetro)
-    // pero NO está declarado como static. Debería ser static.
+  // solucion a la violacion 17 de la regla 4
+  public static Connection createConnection(final DatabaseConfig config) {
     try {
       return DriverManager.getConnection(
           config.buildJdbcUrl(), config.username(), config.password());

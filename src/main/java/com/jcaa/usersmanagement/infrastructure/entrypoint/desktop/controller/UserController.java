@@ -32,9 +32,9 @@ public final class UserController {
   private final LoginUseCase loginUseCase;
 
   public List<UserResponse> listAllUsers() {
-    // VIOLACIÓN Regla 4: uso de abreviatura "usrs" — los nombres deben ser claros y sin abreviaturas.
-    final var usrs = getAllUsersUseCase.execute();
-    return UserDesktopMapper.toResponseList(usrs);
+    // Solucion a la violacion 3 de la regla 4
+    final var users = getAllUsersUseCase.execute();
+    return UserDesktopMapper.toResponseList(users);
   }
 
   public UserResponse findUserById(final String id) {

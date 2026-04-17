@@ -36,10 +36,10 @@ public final class ConsoleIO {
   public int readInt(final String prompt) {
     while (true) {
       out.print(prompt);
-      // VIOLACIÓN Regla 4: nombre abreviado "r" en lugar del nombre descriptivo "rawInput".
-      final String r = scanner.nextLine().trim();
+      // Solucion a la violacion 5 de la regla 4
+      final String rawInput = scanner.nextLine().trim();
       try {
-        return Integer.parseInt(r);
+        return Integer.parseInt(rawInput);
       } catch (final NumberFormatException ignored) {
         // VIOLACIÓN Regla 10: texto hardcodeado directamente — debe ser una constante.
         out.println("  Invalid input. Please enter a number.");

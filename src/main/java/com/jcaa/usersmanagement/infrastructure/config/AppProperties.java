@@ -2,6 +2,7 @@ package com.jcaa.usersmanagement.infrastructure.config;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.Objects;
 import java.util.Properties;
 
 public final class AppProperties {
@@ -39,8 +40,8 @@ public final class AppProperties {
   public String get(final String key) {
     // VIOLACIÓN Regla 4: nombre abreviado "val" en lugar de "value".
     final String val = properties.getProperty(key);
-    // VIOLACIÓN Regla 4: se usa == null en lugar de Objects.requireNonNull() o Objects.isNull().
-    if (val == null) {
+    // solucion a la violacion 10 de la regla 4
+    if (Objects.isNull(val)) {
       throw new NullPointerException("Property not found in " + PROPERTIES_FILE + ": " + key);
     }
     return val;

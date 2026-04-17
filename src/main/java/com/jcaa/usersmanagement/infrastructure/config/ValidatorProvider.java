@@ -3,11 +3,12 @@ package com.jcaa.usersmanagement.infrastructure.config;
 import jakarta.validation.Validation;
 import jakarta.validation.Validator;
 import jakarta.validation.ValidatorFactory;
+import lombok.experimental.UtilityClass;
 import org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator;
 
-// VIOLACIÓN Regla 4: clase con solo métodos estáticos que NO tiene @UtilityClass ni constructor privado.
-// Debería anotarse con @UtilityClass para evitar instanciación accidental y generar el constructor privado automáticamente.
-public final class ValidatorProvider {
+// solucion a la violacion 16 de la regla 4
+@UtilityClass
+public class ValidatorProvider {
 
 
   public static Validator buildValidator() {

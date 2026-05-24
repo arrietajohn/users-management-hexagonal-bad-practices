@@ -115,11 +115,11 @@ class UserControllerTest {
     assertAll(
         "single-user list mapping",
         () -> assertEquals(1, result.size(), "list must contain exactly one element"),
-        () -> assertEquals("u-001", result.get(0).getId(), "id must match"),
-        () -> assertEquals("Alice Smith", result.get(0).getName(), "name must match"),
-        () -> assertEquals("alice@example.com", result.get(0).getEmail(), "email must match"),
-        () -> assertEquals("ADMIN", result.get(0).getRole(), "role must match enum name"),
-        () -> assertEquals("ACTIVE", result.get(0).getStatus(), "status must match enum name"));
+        () -> assertEquals("u-001", result.get(0).id(), "id must match"),
+        () -> assertEquals("Alice Smith", result.get(0).name(), "name must match"),
+        () -> assertEquals("alice@example.com", result.get(0).email(), "email must match"),
+        () -> assertEquals("ADMIN", result.get(0).role(), "role must match enum name"),
+        () -> assertEquals("ACTIVE", result.get(0).status(), "status must match enum name"));
     verify(getAllUsersUseCase).execute();
   }
 

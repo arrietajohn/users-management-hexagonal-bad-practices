@@ -4,9 +4,5 @@ import com.jcaa.usersmanagement.domain.model.UserModel;
 import java.util.List;
 
 public interface GetAllUsersPort {
-    static List<UserModel> getAll() {
-        return null;
-    }
-
     List<UserModel> getAll();
 }

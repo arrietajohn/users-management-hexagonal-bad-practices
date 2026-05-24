@@ -155,7 +155,7 @@ class UserControllerTest {
         "findUserById response mapping",
         () -> assertEquals("u-002", result.id(), "id must match"),
         () -> assertEquals("Bob Jones", result.name(), "name must match"),
-        () -> assertEquals("bob@example.com", result.name(), "email must match"),
+        () -> assertEquals("bob@example.com", result.email(), "email must match"),
         () -> assertEquals("MEMBER", result.role(), "role must match enum name"),
         () -> assertEquals("ACTIVE", result.status(), "status must match enum name"));
   }

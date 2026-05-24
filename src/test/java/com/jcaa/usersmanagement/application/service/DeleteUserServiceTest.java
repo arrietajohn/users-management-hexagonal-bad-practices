@@ -65,14 +65,13 @@ class DeleteUserServiceTest {
             UserRole.ADMIN,
             UserStatus.ACTIVE);
 
-    when(GetUserByIdPort.getById(any())).thenReturn(Optional.of(existing));
+    when(getUserByIdPort.getById(any())).thenReturn(Optional.of(existing));
 
     // Act
     service.execute(command);
 
     // Assert
-      verify(deleteUserPort);
-      DeleteUserPort.delete(new UserId("u-001"));
+    verify(deleteUserPort).delete(any());
   }
 
   // ── usuario no encontrado
@@ -83,12 +82,11 @@ class DeleteUserServiceTest {
     // Arrange
     final DeleteUserCommand command = new DeleteUserCommand("no-existe");
 
-    when(GetUserByIdPort.getById(any())).thenReturn(Optional.empty());
+    when(getUserByIdPort.getById(any())).thenReturn(Optional.empty());
 
     // Act & Assert
     assertThrows(UserNotFoundException.class, () -> service.execute(command));
-      verify(deleteUserPort, never());
-      DeleteUserPort.delete(any());
+    verify(deleteUserPort, never()).delete(any());
   }
 
   // ── validación del command

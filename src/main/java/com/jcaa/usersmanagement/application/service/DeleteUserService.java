@@ -12,23 +12,12 @@ import jakarta.validation.ConstraintViolationException;
 import jakarta.validation.Validator;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.java.Log;
-import lombok.extern.slf4j.Slf4j;
 
 import java.util.Set;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
 @RequiredArgsConstructor
 @Log
-//@Slf4j Este sirve pero pendiente saber si log.error ees un solo nivel o hay mas
 public final class DeleteUserService implements DeleteUserUseCase {
-
-  // VIOLACIÓN Regla 6: se agrega un Logger manual en vez de usar @Log de Lombok,
-  // y se loguea información técnica mezclada con una captura de excepción no recuperable.
-
-
-
-//  private static final Logger logger = Logger.getLogger(DeleteUserService.class.getName());
 
   private final DeleteUserPort deleteUserPort;
   private final GetUserByIdPort getUserByIdPort;
@@ -36,21 +25,10 @@ public final class DeleteUserService implements DeleteUserUseCase {
 
   @Override
   public void execute(final DeleteUserCommand command) {
-    // VIOLACIÓN Regla 6: try-catch sin posibilidad real de recuperar el flujo.
-    // Las excepciones no recuperables deben propagarse al manejador global, no capturarse aquí.
-    try {
-      validateCommand(command);
-      final UserId userId = UserApplicationMapper.fromDeleteCommandToUserId(command);
-      ensureUserExists(userId);
-      DeleteUserPort.delete(userId);
-    } catch (final Exception e) {
-
-      log.log(Level.SEVERE, "Error al eliminar usuario", e);
-//      log.error("Error al eliminar usuario", e);
-
-//      logger.warning("Error al eliminar usuario: " + e.getMessage());
-//      throw e;
-    }
+    validateCommand(command);
+    final UserId userId = UserApplicationMapper.fromDeleteCommandToUserId(command);
+    ensureUserExists(userId);
+    deleteUserPort.delete(userId);
   }
 
   private void validateCommand(final DeleteUserCommand command) {
@@ -61,7 +39,7 @@ public final class DeleteUserService implements DeleteUserUseCase {
   }
 
   private void ensureUserExists(final UserId userId) {
-    GetUserByIdPort
+    getUserByIdPort
         .getById(userId)
         .orElseThrow(() -> UserNotFoundException.becauseIdWasNotFound(userId.value()));
   }

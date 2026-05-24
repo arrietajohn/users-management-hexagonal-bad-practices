@@ -4,7 +4,6 @@ import com.jcaa.usersmanagement.application.port.in.CreateUserUseCase;
 import com.jcaa.usersmanagement.application.port.out.GetUserByEmailPort;
 import com.jcaa.usersmanagement.application.port.out.SaveUserPort;
 import com.jcaa.usersmanagement.application.service.dto.command.CreateUserCommand;
-import com.jcaa.usersmanagement.application.service.mapper.UserApplicationMapper;
 import com.jcaa.usersmanagement.domain.enums.UserRole;
 import com.jcaa.usersmanagement.domain.enums.UserStatus;
 import com.jcaa.usersmanagement.domain.exception.UserAlreadyExistsException;
@@ -53,7 +52,7 @@ public final class CreateUserService implements CreateUserUseCase {
     // Clean Code - Regla 10: comentario redundante — el código siguiente ya dice lo mismo.
     // verificar si el email ya existe en la base de datos
     final UserEmail email = new UserEmail(command.email());
-    if (GetUserByEmailPort.getByEmail(email).isPresent()) {
+    if (getUserByEmailPort.getByEmail(email).isPresent()) {
       throw UserAlreadyExistsException.becauseEmailAlreadyExists();
     }
 
@@ -70,7 +69,7 @@ public final class CreateUserService implements CreateUserUseCase {
 
     // Clean Code - Regla 10: comentario que explica lo obvio — no aporta valor.
     // guardar el usuario en la base de datos
-    final UserModel savedUser = SaveUserPort.save(userToSave);
+    final UserModel savedUser = saveUserPort.save(userToSave);
 
     // Clean Code - Regla 10: otro comentario redundante.
     // enviar notificacion de bienvenida al usuario creado

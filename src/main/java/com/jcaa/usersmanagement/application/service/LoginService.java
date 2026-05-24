@@ -25,31 +25,24 @@ public final class LoginService implements LoginUseCase {
     validateCommand(command);
 
     final UserEmail email = new UserEmail(command.email());
-
-    // Clean Code - Regla 8: violación CQS — el método se llama "getAndValidateUser"
-    // pero además de consultar, tiene efectos secundarios (logs internos, acumula estado implícito).
-    // Un método que consulta información no debe modificar estado.
-    final UserModel user = getAndValidateUser(email, command.password());
-
+    final UserModel user = findUserOrFail(email);
+    validateCredentials(user, command.password());
     return user;
   }
 
-  private UserModel getAndValidateUser(final UserEmail email, final String plainPassword) {
-    final UserModel user = getUserByEmailPort.getByEmail(email).orElse(null);
+  private UserModel findUserOrFail(final UserEmail email) {
+    return getUserByEmailPort
+        .getByEmail(email)
+        .orElseThrow(InvalidCredentialsException::becauseCredentialsAreInvalid);
+  }
 
-    if (user == null) {
-      throw InvalidCredentialsException.becauseCredentialsAreInvalid();
-    }
-
+  private void validateCredentials(final UserModel user, final String plainPassword) {
     if (!user.passwordMatches(plainPassword)) {
       throw InvalidCredentialsException.becauseCredentialsAreInvalid();
     }
-
     if (user.getStatus() != UserStatus.ACTIVE) {
       throw InvalidCredentialsException.becauseUserIsNotActive();
     }
-
-    return user;
   }
 
   private void validateCommand(final LoginCommand command) {

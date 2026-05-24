@@ -7,18 +7,8 @@ import com.jcaa.usersmanagement.domain.valueobject.UserId;
 import com.jcaa.usersmanagement.domain.valueobject.UserName;
 import com.jcaa.usersmanagement.domain.valueobject.UserPassword;
 
-
-
 import lombok.Value;
 
-// Clean Code - Regla 15 (inmutabilidad como preferencia de diseño):
-// Se cambió @Value por @Data + @AllArgsConstructor, lo que expone setters públicos
-// para todos los campos. Un modelo de dominio debe ser inmutable: los setters permiten
-// que cualquier clase modifique el estado del objeto sin pasar por invariantes ni
-// reglas de negocio.
-// Con @Value todos los campos serían final y no habría setters.
-// Con @Data + @AllArgsConstructor cualquiera puede hacer userModel.setStatus(BLOCKED)
-// desde fuera del dominio, rompiendo el encapsulamiento.
 @Value
 public class UserModel {
 
@@ -49,20 +39,4 @@ public class UserModel {
   public boolean passwordMatches(final String plainPassword) {
     return password.verifyPlain(plainPassword);
   }
-
-  // VIOLACIÓN Regla 9 (Hexagonal): método de conversión a entidad de infraestructura dentro del dominio.
-  // El dominio NO debe saber nada sobre cómo se persisten sus datos.
-
-
- // public UserEntity toEntity() {
-   // return new UserEntity(
-     //   id.value(),
-      //  name.value(),
-       // email.value(),
-      //  password.value(),
-      //  role.name(),
-      //  status.name(),
-       // null,
-       // null);
- // }
 }

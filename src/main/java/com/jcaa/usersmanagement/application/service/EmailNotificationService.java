@@ -41,23 +41,23 @@ public final class EmailNotificationService {
     //   - Bajo nivel:  loadTemplate() (I/O de classpath), renderTemplate() (manipulación de Strings)
     // La regla dice: dentro del mismo método no deben convivir reglas de negocio
     // con detalles técnicos de I/O, parseo o formateo de texto.
-    // Clean Code - Regla 11 (evitar duplicación): la construcción de tokens del mapa
-    // es idéntica a la de notifyUserUpdated — debería centralizarse.
-    sendOrLog(buildDestination(user, SUBJECT_CREATED,
-        renderTemplate(loadTemplate("user-created.html"),
-            Map.of(TOKEN_NAME, user.getName().value(), TOKEN_EMAIL, user.getEmail().value(),
-                TOKEN_PASSWORD, plainPassword, TOKEN_ROLE, user.getRole().name()))));
+    sendNotification(user, SUBJECT_CREATED, "user-created.html",
+        Map.of(TOKEN_NAME, user.getName().value(), TOKEN_EMAIL, user.getEmail().value(),
+            TOKEN_PASSWORD, plainPassword, TOKEN_ROLE, user.getRole().name()));
   }
 
   public void notifyUserUpdated(final UserModel user) {
-    // Clean Code - Regla 11 (evitar duplicación): misma estructura que notifyUserCreated —
-    // loadTemplate → renderTemplate → buildDestination → sendOrLog.
-    // Esta lógica de orquestación debería extraerse a un método genérico privado.
     // Clean Code - Regla 25 y 26: misma sobrecompactación que arriba.
-    sendOrLog(buildDestination(user, SUBJECT_UPDATED,
-        renderTemplate(loadTemplate("user-updated.html"),
-            Map.of(TOKEN_NAME, user.getName().value(), TOKEN_EMAIL, user.getEmail().value(),
-                TOKEN_ROLE, user.getRole().name(), TOKEN_STATUS, user.getStatus().name()))));
+    sendNotification(user, SUBJECT_UPDATED, "user-updated.html",
+        Map.of(TOKEN_NAME, user.getName().value(), TOKEN_EMAIL, user.getEmail().value(),
+            TOKEN_ROLE, user.getRole().name(), TOKEN_STATUS, user.getStatus().name()));
+  }
+
+  private void sendNotification(
+      final UserModel user, final String subject,
+      final String templateName, final Map<String, String> tokens) {
+    final String body = renderTemplate(loadTemplate(templateName), tokens);
+    sendOrLog(buildDestination(user, subject, body));
   }
 
   // Clean Code - Regla 6 (evitar parámetros booleanos de control):

@@ -32,14 +32,29 @@ public final class EmailNotificationService {
 
   public void notifyUserCreated(final UserModel user, final String plainPassword) {
     sendNotification(user, SUBJECT_CREATED, "user-created.html",
-        Map.of(TOKEN_NAME, user.getName().value(), TOKEN_EMAIL, user.getEmail().value(),
-            TOKEN_PASSWORD, plainPassword, TOKEN_ROLE, user.getRole().name()));
+        buildCreatedTokens(user, plainPassword));
   }
 
   public void notifyUserUpdated(final UserModel user) {
     sendNotification(user, SUBJECT_UPDATED, "user-updated.html",
-        Map.of(TOKEN_NAME, user.getName().value(), TOKEN_EMAIL, user.getEmail().value(),
-            TOKEN_ROLE, user.getRole().name(), TOKEN_STATUS, user.getStatus().name()));
+        buildUpdatedTokens(user));
+  }
+
+  private static Map<String, String> buildCreatedTokens(
+      final UserModel user, final String plainPassword) {
+    return Map.of(
+        TOKEN_NAME,     user.getName().value(),
+        TOKEN_EMAIL,    user.getEmail().value(),
+        TOKEN_PASSWORD, plainPassword,
+        TOKEN_ROLE,     user.getRole().name());
+  }
+
+  private static Map<String, String> buildUpdatedTokens(final UserModel user) {
+    return Map.of(
+        TOKEN_NAME,   user.getName().value(),
+        TOKEN_EMAIL,  user.getEmail().value(),
+        TOKEN_ROLE,   user.getRole().name(),
+        TOKEN_STATUS, user.getStatus().name());
   }
 
   private void sendNotification(

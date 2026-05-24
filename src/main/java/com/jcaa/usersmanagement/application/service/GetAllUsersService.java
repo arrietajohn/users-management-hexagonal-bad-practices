@@ -1,12 +1,13 @@
 package com.jcaa.usersmanagement.application.service;
 
+import java.util.Collections;
+import java.util.List;
+
 import com.jcaa.usersmanagement.application.port.in.GetAllUsersUseCase;
 import com.jcaa.usersmanagement.application.port.out.GetAllUsersPort;
 import com.jcaa.usersmanagement.domain.model.UserModel;
-import lombok.RequiredArgsConstructor;
 
-import java.util.Collections;
-import java.util.List;
+import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor
 public final class GetAllUsersService implements GetAllUsersUseCase {

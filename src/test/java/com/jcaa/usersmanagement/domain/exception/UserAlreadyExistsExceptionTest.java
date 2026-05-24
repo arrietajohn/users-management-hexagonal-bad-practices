@@ -20,7 +20,6 @@ class UserAlreadyExistsExceptionTest {
   @DisplayName("becauseEmailAlreadyExists() debe incluir el email en el mensaje de error")
   void shouldIncludeEmailInMessage() {
     // Arrange — el factory method no recibe email, usa un mensaje genérico
-    // VIOLACIÓN: la excepción no incluye el email específico en el mensaje
 
     // Act
     final String message = UserAlreadyExistsException.becauseEmailAlreadyExists().getMessage();

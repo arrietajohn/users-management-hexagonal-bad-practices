@@ -34,13 +34,6 @@ public final class LoginService implements LoginUseCase {
     return user;
   }
 
-  // Clean Code - Regla 8: viola CQS — consulta Y tiene efectos de modificación implícitos.
-  // Clean Code - Regla 1: hace demasiadas cosas: busca usuario, verifica contraseña y valida estado.
-  // Clean Code - Regla 2 (funciones cortas): este método creció hasta convertirse en una mini-clase.
-  //   Hace fetch → null-check → password-verify → status-check → return; son 4 responsabilidades.
-  //   Si exige demasiado análisis para entenderse, debe dividirse.
-  // Clean Code - Regla 14 (Ley de Deméter): se navega a internals del objeto:
-  //   user → getPassword() → verifyPlain() en lugar de delegar con user.passwordMatches(plain).
   private UserModel getAndValidateUser(final UserEmail email, final String plainPassword) {
     final UserModel user = getUserByEmailPort.getByEmail(email).orElse(null);
 
@@ -48,8 +41,7 @@ public final class LoginService implements LoginUseCase {
       throw InvalidCredentialsException.becauseCredentialsAreInvalid();
     }
 
-    // Clean Code - Regla 14: acceso profundo a internals del value object.
-    if (!user.getPassword().verifyPlain(plainPassword)) {
+    if (!user.passwordMatches(plainPassword)) {
       throw InvalidCredentialsException.becauseCredentialsAreInvalid();
     }
 

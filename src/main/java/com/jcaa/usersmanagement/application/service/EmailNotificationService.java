@@ -31,23 +31,12 @@ public final class EmailNotificationService {
   private final EmailSenderPort emailSenderPort;
 
   public void notifyUserCreated(final UserModel user, final String plainPassword) {
-    // Clean Code - Regla 25 (claridad sobre ingenio) y Regla 26 (evitar sobrecompactación):
-    // Se comprime toda la operación en una cadena de llamadas anidadas en una sola expresión.
-    // Aunque "funciona", sacrifica completamente la legibilidad.
-    // Clean Code - Regla 3 (un solo nivel de abstracción por función):
-    // Esta línea mezcla niveles de abstracción radicalmente distintos en una sola expresión:
-    //   - Alto nivel:  "notificar al usuario creado"
-    //   - Medio nivel: buildDestination(), sendOrLog()
-    //   - Bajo nivel:  loadTemplate() (I/O de classpath), renderTemplate() (manipulación de Strings)
-    // La regla dice: dentro del mismo método no deben convivir reglas de negocio
-    // con detalles técnicos de I/O, parseo o formateo de texto.
     sendNotification(user, SUBJECT_CREATED, "user-created.html",
         Map.of(TOKEN_NAME, user.getName().value(), TOKEN_EMAIL, user.getEmail().value(),
             TOKEN_PASSWORD, plainPassword, TOKEN_ROLE, user.getRole().name()));
   }
 
   public void notifyUserUpdated(final UserModel user) {
-    // Clean Code - Regla 25 y 26: misma sobrecompactación que arriba.
     sendNotification(user, SUBJECT_UPDATED, "user-updated.html",
         Map.of(TOKEN_NAME, user.getName().value(), TOKEN_EMAIL, user.getEmail().value(),
             TOKEN_ROLE, user.getRole().name(), TOKEN_STATUS, user.getStatus().name()));
@@ -57,7 +46,7 @@ public final class EmailNotificationService {
       final UserModel user, final String subject,
       final String templateName, final Map<String, String> tokens) {
     final String body = renderTemplate(loadTemplate(templateName), tokens);
-    sendOrLog(buildDestination(user, subject, body));
+    sendEmail(buildDestination(user, subject, body));
   }
 
   private static EmailDestinationModel buildDestination(
@@ -92,15 +81,7 @@ public final class EmailNotificationService {
     return result;
   }
 
-  // Clean Code - Regla 7 (evitar efectos secundarios ocultos):
-  // El nombre "sendOrLog" promete dos cosas (enviar o loguear), pero ninguna de las
-  // dos describe el comportamiento real completo: en el flujo exitoso NO loguea nada,
-  // y en el fallido loguea Y re-lanza la excepción.
-  // Los llamadores (notifyUserCreated, notifyUserUpdated) creen que solo "envían un correo",
-  // pero en realidad también producen un log de advertencia de forma inesperada.
-  // La regla dice: una función no debe realizar acciones inesperadas además de lo que
-  // su nombre promete.
-  private void sendOrLog(final EmailDestinationModel destination) {
+  private void sendEmail(final EmailDestinationModel destination) {
     try {
       emailSenderPort.send(destination);
     } catch (final EmailSenderException senderException) {

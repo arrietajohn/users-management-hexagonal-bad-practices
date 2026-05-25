@@ -1,10 +1,11 @@
 package com.jcaa.usersmanagement;
 
+import java.util.Scanner;
+import java.util.logging.Logger;
+
 import com.jcaa.usersmanagement.infrastructure.config.DependencyContainer;
 import com.jcaa.usersmanagement.infrastructure.entrypoint.desktop.cli.UserManagementCli;
 import com.jcaa.usersmanagement.infrastructure.entrypoint.desktop.cli.io.ConsoleIO;
-import java.util.Scanner;
-import java.util.logging.Logger;
 
 
 // Clean Code - Regla 24 (consistencia semántica):

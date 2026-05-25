@@ -44,7 +44,7 @@ public final class EmailNotificationService {
     // con detalles técnicos de I/O, parseo o formateo de texto.
     // Clean Code - Regla 11 (evitar duplicación): la construcción de tokens del mapa
     // es idéntica a la de notifyUserUpdated — debería centralizarse.
-    sendOrLog(buildDestination(user, SUBJECT_CREATED,
+    sendEmail(buildDestination(user, SUBJECT_CREATED,
         renderTemplate(loadTemplate("user-created.html"),
             Map.of(TOKEN_NAME, user.getName().value(), TOKEN_EMAIL, user.getEmail().value(),
                 TOKEN_PASSWORD, plainPassword, TOKEN_ROLE, user.getRole().name()))));
@@ -55,25 +55,10 @@ public final class EmailNotificationService {
     // loadTemplate → renderTemplate → buildDestination → sendOrLog.
     // Esta lógica de orquestación debería extraerse a un método genérico privado.
     // Clean Code - Regla 25 y 26: misma sobrecompactación que arriba.
-    sendOrLog(buildDestination(user, SUBJECT_UPDATED,
+    sendEmail(buildDestination(user, SUBJECT_UPDATED,
         renderTemplate(loadTemplate("user-updated.html"),
             Map.of(TOKEN_NAME, user.getName().value(), TOKEN_EMAIL, user.getEmail().value(),
                 TOKEN_ROLE, user.getRole().name(), TOKEN_STATUS, user.getStatus().name()))));
-  }
-
-  // Clean Code - Regla 6 (evitar parámetros booleanos de control):
-  // El boolean includePassword cambia completamente el comportamiento del método:
-  // - true  → usa plantilla de creación con contraseña
-  // - false → usa plantilla de actualización sin contraseña
-  // La regla dice: si un boolean altera el flujo, probablemente hay dos responsabilidades.
-  // Solución: dos métodos separados notifyUserCreated() y notifyUserUpdated() (que ya existen).
-  public void sendNotificationWithFlag(
-      final UserModel user, final boolean includePassword, final String plainPassword) {
-    if (includePassword) {
-      notifyUserCreated(user, plainPassword);
-    } else {
-      notifyUserUpdated(user);
-    }
   }
 
   private static EmailDestinationModel buildDestination(
@@ -111,14 +96,9 @@ public final class EmailNotificationService {
   }
 
   // Clean Code - Regla 7 (evitar efectos secundarios ocultos):
-  // El nombre "sendOrLog" promete dos cosas (enviar o loguear), pero ninguna de las
-  // dos describe el comportamiento real completo: en el flujo exitoso NO loguea nada,
-  // y en el fallido loguea Y re-lanza la excepción.
-  // Los llamadores (notifyUserCreated, notifyUserUpdated) creen que solo "envían un correo",
-  // pero en realidad también producen un log de advertencia de forma inesperada.
-  // La regla dice: una función no debe realizar acciones inesperadas además de lo que
-  // su nombre promete.
-  private void sendOrLog(final EmailDestinationModel destination) {
+  // El nombre "sendEmail" describe la intención principal del método.
+  // El registro del fallo es un detalle de manejo de excepciones, no el contrato del método.
+  private void sendEmail(final EmailDestinationModel destination) {
     try {
       emailSenderPort.send(destination);
     } catch (final EmailSenderException senderException) {

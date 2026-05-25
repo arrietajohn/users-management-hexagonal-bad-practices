@@ -6,6 +6,7 @@ import com.jcaa.usersmanagement.infrastructure.entrypoint.desktop.cli.io.UserRes
 import com.jcaa.usersmanagement.infrastructure.entrypoint.desktop.controller.UserController;
 import com.jcaa.usersmanagement.infrastructure.entrypoint.desktop.dto.UpdateUserRequest;
 import com.jcaa.usersmanagement.infrastructure.entrypoint.desktop.dto.UserResponse;
+
 import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor

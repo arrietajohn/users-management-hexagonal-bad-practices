@@ -2,6 +2,7 @@ package com.jcaa.usersmanagement.infrastructure.entrypoint.desktop.cli.io;
 
 import java.io.PrintStream;
 import java.util.Scanner;
+
 import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor

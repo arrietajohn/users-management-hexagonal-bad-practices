@@ -1,5 +1,8 @@
 package com.jcaa.usersmanagement.infrastructure.entrypoint.desktop.cli;
 
+import java.util.Map;
+import java.util.Optional;
+
 import com.jcaa.usersmanagement.infrastructure.entrypoint.desktop.cli.handler.CreateUserHandler;
 import com.jcaa.usersmanagement.infrastructure.entrypoint.desktop.cli.handler.DeleteUserHandler;
 import com.jcaa.usersmanagement.infrastructure.entrypoint.desktop.cli.handler.FindUserByIdHandler;
@@ -11,9 +14,8 @@ import com.jcaa.usersmanagement.infrastructure.entrypoint.desktop.cli.io.Console
 import com.jcaa.usersmanagement.infrastructure.entrypoint.desktop.cli.io.UserResponsePrinter;
 import com.jcaa.usersmanagement.infrastructure.entrypoint.desktop.cli.menu.MenuOption;
 import com.jcaa.usersmanagement.infrastructure.entrypoint.desktop.controller.UserController;
+
 import jakarta.validation.ConstraintViolationException;
-import java.util.Map;
-import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor

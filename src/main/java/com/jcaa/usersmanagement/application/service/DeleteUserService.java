@@ -18,10 +18,6 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public final class DeleteUserService implements DeleteUserUseCase {
 
-  // VIOLACIÓN Regla 6: se agrega un Logger manual en vez de usar @Log de Lombok,
-  // y se loguea información técnica mezclada con una captura de excepción no recuperable.
-  private static final Logger logger = Logger.getLogger(DeleteUserService.class.getName());
-
   private final DeleteUserPort deleteUserPort;
   private final GetUserByIdPort getUserByIdPort;
   private final Validator validator;

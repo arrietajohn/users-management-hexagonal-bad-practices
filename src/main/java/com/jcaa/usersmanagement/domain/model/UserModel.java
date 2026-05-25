@@ -37,5 +37,13 @@ public class UserModel {
   public UserModel deactivate() {
     return new UserModel(id, name, email, password, role, UserStatus.INACTIVE);
   }
+
+  public boolean passwordMatches(final String plainPassword) {
+    return password.verifyPlain(plainPassword);
+  }
+
+  public boolean isAllowedToLogin() {
+    return status == UserStatus.ACTIVE;
+  }
 }
 

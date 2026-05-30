@@ -20,6 +20,29 @@ CREATE TABLE IF NOT EXISTS users (
     updated_at  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS movies (
+    id                     VARCHAR(36)  NOT NULL PRIMARY KEY,
+    distribution_title     VARCHAR(200) NOT NULL,
+    original_title         VARCHAR(200) NOT NULL,
+    original_language      VARCHAR(50)  NOT NULL,
+    spanish_subtitles      BOOLEAN      NOT NULL DEFAULT FALSE,
+    origin_countries       VARCHAR(200) NOT NULL,
+    production_year        INT          NOT NULL,
+    website_url            VARCHAR(500) NULL,
+    duration_minutes       INT          NOT NULL,
+    classification         VARCHAR(30)  NOT NULL,
+    release_date           DATE         NOT NULL,
+    summary                TEXT         NOT NULL,
+    status                 VARCHAR(20)  NOT NULL,
+    created_at             DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at             DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT chk_movies_duration CHECK (duration_minutes > 0),
+    CONSTRAINT chk_movies_classification CHECK (
+        classification IN ('Apta todo publico', '+9 anios', '+15 anios', '+18 anios')
+    ),
+    CONSTRAINT chk_movies_status CHECK (status IN ('en_cartelera', 'proximamente', 'retirada'))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- Usuario administrador inicial (password: Admin1234!)
 INSERT INTO users (id, name, email, password, role, status)
 VALUES (

@@ -6,6 +6,7 @@ import com.jcaa.usersmanagement.application.port.in.GetAllUsersUseCase;
 import com.jcaa.usersmanagement.application.port.in.GetUserByIdUseCase;
 import com.jcaa.usersmanagement.application.port.in.LoginUseCase;
 import com.jcaa.usersmanagement.application.port.in.UpdateUserUseCase;
+import com.jcaa.usersmanagement.application.service.MovieCrudService;
 import com.jcaa.usersmanagement.application.service.CreateUserService;
 import com.jcaa.usersmanagement.application.service.DeleteUserService;
 import com.jcaa.usersmanagement.application.service.EmailNotificationService;
@@ -17,7 +18,9 @@ import com.jcaa.usersmanagement.infrastructure.adapter.email.JavaMailEmailSender
 import com.jcaa.usersmanagement.infrastructure.adapter.email.SmtpConfig;
 import com.jcaa.usersmanagement.infrastructure.adapter.persistence.config.DatabaseConfig;
 import com.jcaa.usersmanagement.infrastructure.adapter.persistence.config.DatabaseConnectionFactory;
+import com.jcaa.usersmanagement.infrastructure.adapter.persistence.repository.MovieRepositoryMySQL;
 import com.jcaa.usersmanagement.infrastructure.adapter.persistence.repository.UserRepositoryMySQL;
+import com.jcaa.usersmanagement.infrastructure.entrypoint.desktop.controller.MovieController;
 import com.jcaa.usersmanagement.infrastructure.entrypoint.desktop.controller.UserController;
 
 import java.sql.Connection;
@@ -39,12 +42,14 @@ public final class DependencyContainer {
   private static final String SMTP_FROM_NAME = "smtp.from.name";
 
   private final UserController userController;
+  private final MovieController movieController;
 
   public DependencyContainer() {
     final AppProperties properties = new AppProperties();
 
     final Connection connection = buildDatabaseConnection(properties);
     final UserRepositoryMySQL userRepository = new UserRepositoryMySQL(connection);
+    final MovieRepositoryMySQL movieRepository = new MovieRepositoryMySQL(connection);
 
     // Clean Code - Regla 22 (el código debe ser fácil de borrar y refactorizar):
     // Para llamar a init() es obligatorio tener la referencia como tipo concreto
@@ -86,10 +91,25 @@ public final class DependencyContainer {
             getUserByIdUseCase,
             getAllUsersUseCase,
             loginUseCase);
+
+    final MovieCrudService movieCrudService =
+        new MovieCrudService(
+            movieRepository, movieRepository, movieRepository, movieRepository, movieRepository);
+    this.movieController =
+        new MovieController(
+            movieCrudService,
+            movieCrudService,
+            movieCrudService,
+            movieCrudService,
+            movieCrudService);
   }
 
   public UserController userController() {
     return userController;
+  }
+
+  public MovieController movieController() {
+    return movieController;
   }
 
   private static Connection buildDatabaseConnection(final AppProperties properties) {

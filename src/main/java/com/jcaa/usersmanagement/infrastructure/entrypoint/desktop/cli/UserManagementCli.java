@@ -1,5 +1,8 @@
 package com.jcaa.usersmanagement.infrastructure.entrypoint.desktop.cli;
 
+import java.util.Map;
+import java.util.Optional;
+
 import com.jcaa.usersmanagement.infrastructure.entrypoint.desktop.cli.handler.CreateUserHandler;
 import com.jcaa.usersmanagement.infrastructure.entrypoint.desktop.cli.handler.DeleteUserHandler;
 import com.jcaa.usersmanagement.infrastructure.entrypoint.desktop.cli.handler.FindUserByIdHandler;
@@ -11,9 +14,8 @@ import com.jcaa.usersmanagement.infrastructure.entrypoint.desktop.cli.io.Console
 import com.jcaa.usersmanagement.infrastructure.entrypoint.desktop.cli.io.UserResponsePrinter;
 import com.jcaa.usersmanagement.infrastructure.entrypoint.desktop.cli.menu.MenuOption;
 import com.jcaa.usersmanagement.infrastructure.entrypoint.desktop.controller.UserController;
+
 import jakarta.validation.ConstraintViolationException;
-import java.util.Map;
-import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor
@@ -79,15 +81,12 @@ public final class UserManagementCli {
 
   private void printMenu() {
     console.println();
-    // VIOLACIÓN Regla 10: se usa el String literal "==================..." hardcodeado directamente
-    // en vez de reutilizar la constante MENU_BORDER que ya está definida en la misma clase.
-    console.println("  ==========================================");
+    console.println(MENU_BORDER);
     console.println("    Main Menu");
-    console.println("  ==========================================");
-    // VIOLACIÓN Regla 4: nombre abreviado "opt" en lugar del nombre descriptivo "option".
-    for (final MenuOption opt : MenuOption.values()) {
-      console.printf("    [%d] %s%n", opt.getNumber(), opt.getDescription());
+    console.println(MENU_BORDER);
+    for (final MenuOption option : MenuOption.values()) {
+      console.printf("    [%d] %s%n", option.getNumber(), option.getDescription());
     }
-    console.println("  ==========================================");
+    console.println(MENU_BORDER);
   }
 }

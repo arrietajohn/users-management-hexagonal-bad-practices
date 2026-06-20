@@ -6,6 +6,7 @@ import com.jcaa.usersmanagement.infrastructure.entrypoint.desktop.cli.io.UserRes
 import com.jcaa.usersmanagement.infrastructure.entrypoint.desktop.controller.UserController;
 import com.jcaa.usersmanagement.infrastructure.entrypoint.desktop.dto.LoginRequest;
 import com.jcaa.usersmanagement.infrastructure.entrypoint.desktop.dto.UserResponse;
+
 import lombok.RequiredArgsConstructor;
 import lombok.extern.java.Log;
 
@@ -26,9 +27,7 @@ public final class LoginHandler implements OperationHandler {
       console.println("\n  Login successful. Welcome!");
       printer.print(user);
     } catch (final InvalidCredentialsException exception) {
-      // VIOLACIÓN Regla 6: se loguea el email del usuario (PII) al registrar el fallo de login.
-      // Los datos de negocio/cliente son PII y NO deben loguearse nunca.
-      log.warning("Intento de login fallido para email: " + email);
+      log.warning("Login attempt failed due to invalid credentials.");
       console.println("  Error: " + exception.getMessage());
     }
   }
